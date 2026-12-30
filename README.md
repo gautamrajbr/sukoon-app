@@ -1,33 +1,65 @@
-# Sukoon - Mental Wellness App
+<h1>
+  <img src="docs/sukoon.svg" width="100%" alt="Sukoon, Hindi for peace of mind. An AI companion for calmer days." />
+</h1>
 
-A React Native mental wellness application using a premium, calm design system, Firebase Auth, Supabase backend, and Gemini AI via Puter.js on a dedicated backend.
+**An AI companion for calmer days.**
 
-## GitHub Repository
-You can clone the repository from here:
+Sukoon (सुकून) is a quiet phone app you can open when your head is too full. You sign in, pick a language and start typing. No feed, no streaks, nothing to win.
+
+This is an early version that I'm still building.
+
+## What's inside
+
+| | Where it is today |
+| :-- | :-- |
+| **Google sign-in** | Built, with Firebase |
+| **A calm chat room** | The screen and the AI link are built, and I'm still joining them up |
+| **Hindi, Tamil or English** | You can choose, but replies come in English for now |
+| **Mood check** | Five moods, from Struggling to Great. Designed, not linked in yet |
+| **Therapist booking** | Designed with sample data. No real bookings |
+
+## How it's made
+
+- **App:** React Native and Expo, in TypeScript
+- **Server:** Node.js and Express
+- **AI:** Gemini, through Puter
+- **Sign-in:** Firebase
+- **Database:** a Supabase schema is ready for when chats and moods get saved
+
+The look comes from sage leaves, soft paper and a lot of empty space. The colours, type and spacing live in [`theme.ts`](sukoon/src/constants/theme.ts).
+
+## Run it
+
+You need Node.js and Android Studio with a phone or emulator. Google sign-in doesn't work inside Expo Go, so this builds the real app.
+
+Start the server:
+
 ```bash
 git clone https://github.com/gautamrajbr/sukoon-app.git
+cd sukoon-app/backend
+npm install
+npm run build
+npm start
 ```
 
-## Setup Instructions
-
-### 1. Run the Frontend (Expo app)
-The backend is already deployed to Render and wired up! To run the React Native app:
+Then, in a second terminal, start the app from the `sukoon-app/sukoon` folder:
 
 ```bash
-cd sukoon-app/sukoon
 npm install
-npx expo start
+adb reverse tcp:3000 tcp:3000
+npm run android
 ```
-Then scan the QR code with the Expo Go app on your phone, or press `i` to open in iOS simulator, or `a` for Android emulator.
 
-### 2. Note on Backend
-The backend Express app is deployed to:
-`https://sukoon-backend-tzxw.onrender.com`
+Keep your own keys in a local `.env` file and never commit it.
 
-*Note: Render free tier spins down after 15 minutes of inactivity, so the first chat message you send might take ~50 seconds to respond as the server spins back up.*
+## Please read this
 
-### 3. Note on External Integrations
-- Due to the constrained environment, Firebase Google Sign-In is mocked with email/password flow but using the real `firebase/auth` SDK.
-- Supabase is configured with a dummy URL/Key in `sukoon/src/backend/api.ts`.
-- The database schema required is present in `sukoon/src/backend/supabaseSchema.sql`.
-trigger
+Sukoon is not a doctor or a therapist, and it can get things wrong. It can't tell when someone is in danger, and it can't call for help.
+
+**If you're in India and need to talk to someone, call Tele MANAS on 14416.** It's free and open day and night. If you or someone else is in danger right now, call **112**. Anywhere else, call your local emergency number.
+
+What you type in the chat goes to an online AI service so it can reply. Please don't share anything you need to keep secret.
+
+---
+
+Made in Calicut by [Gautam Raj B R](https://github.com/gautamrajbr). Say hello at [gautamrajbr@gmail.com](mailto:gautamrajbr@gmail.com).
